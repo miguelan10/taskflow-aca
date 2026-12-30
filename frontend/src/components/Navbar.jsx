@@ -85,7 +85,7 @@ export default function Navbar() {
               {isMockMode ? 'Modo demo (local)' : 'API REST activa'}
             </span>
             <p className="text-slate-300 mt-1">
-              {isMockMode ? 'Configura VITE_USE_MOCK=false para conectar al Backend.' : 'Conectado a /api.'}
+              {isMockMode ? 'TaskFlow · v1.0' : 'API REST conectada.'}
             </p>
           </div>
         </div>
