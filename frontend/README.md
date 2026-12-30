@@ -1,6 +1,6 @@
-# TaskFlow — Frontend (ACA Desarrollo Web · Actividad 2)
+# TaskFlow — Frontend
 
-Capa de presentación de **TaskFlow** construida con **React 18 (Vite)**, **Tailwind CSS**, **React Router** y **Lucide React** para la Corporación Unificada Nacional de Educación Superior (CUN).
+Capa de presentación de **TaskFlow** construida con **React 18 (Vite)**, **Tailwind CSS**, **React Router** y **Lucide React**.
 
 ## Requisitos previos
 - Node.js 18+ y npm
@@ -14,10 +14,7 @@ npm run dev
 ```
 La aplicación quedará disponible en `http://localhost:5173`.
 
-## Conexión con el Backend (Actividad 3)
-Por defecto, `.env.example` trae `VITE_USE_MOCK=true` para que puedas probar y tomar capturas de las 4 vistas sin encender el servidor. Cuando tengas corriendo la API de Node.js + Express en `http://localhost:3000`, cambia `VITE_USE_MOCK=false` en `.env` y el servicio `src/services/api.js` consumirá automáticamente los endpoints reales `/api/...`.
-
 ## Estructura del proyecto
 - `src/components/` — Navegación responsiva, insignias de estado y modal de confirmación.
-- `src/pages/` — 4 vistas obligatorias: `Dashboard`, `ProjectsList`, `ProjectForm` y `ProjectDetail`.
-- `src/services/api.js` — Capa desacoplada de consumo HTTP REST con modo mock opcional.
+- `src/pages/` — Vistas de la aplicación: `Dashboard`, `ProjectsList`, `ProjectForm` y `ProjectDetail`.
+- `src/services/api.js` — Cliente HTTP para consumir los endpoints REST del backend.
