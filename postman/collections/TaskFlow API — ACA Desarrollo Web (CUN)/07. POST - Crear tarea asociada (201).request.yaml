@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/proyectos/{{projectId}}/tareas"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "titulo": "Ejecutar pruebas automatizadas",
+      "descripcion": "Validar endpoints CRUD con Postman y Jest.",
+      "prioridad": "alta",
+      "estado": "pendiente",
+      "fecha_limite": "2027-01-10"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Código HTTP es 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test('Tarea vinculada al projectId y guarda taskId', function () {
+          const data = pm.response.json();
+          pm.expect(data).to.have.property('id');
+          pm.expect(data.proyecto_id).to.eql(Number(pm.collectionVariables.get('projectId')));
+          pm.expect(data.prioridad).to.eql('alta');
+          pm.collectionVariables.set('taskId', String(data.id));
+      });
+    language: text/javascript
+order: 7000

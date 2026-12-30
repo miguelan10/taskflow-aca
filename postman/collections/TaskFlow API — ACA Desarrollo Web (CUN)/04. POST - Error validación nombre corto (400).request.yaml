@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/proyectos"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nombre": "AB",
+      "estado": "activo"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Código HTTP es 400 Bad Request', function () {
+          pm.response.to.have.status(400);
+      });
+      pm.test('Retorna mensaje de error descriptivo', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('error');
+          pm.expect(body).to.have.property('details').that.is.an('array');
+      });
+    language: text/javascript
+order: 4000

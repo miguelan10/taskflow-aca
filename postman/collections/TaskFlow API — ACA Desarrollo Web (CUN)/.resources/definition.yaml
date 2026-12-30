@@ -1,0 +1,6 @@
+$kind: collection
+description: Colección de pruebas de validación y QA para la API RESTful de TaskFlow (Actividad 4 - Desarrollo Web CUN). Incluye 10 peticiones CRUD con aserciones de código HTTP, estructura JSON y manejo de errores (400 / 404).
+variables:
+  baseUrl: http://localhost:3000
+  projectId: ""
+  taskId: ""

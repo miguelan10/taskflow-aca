@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/proyectos/99999"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Código HTTP es 404 Not Found', function () {
+          pm.response.to.have.status(404);
+      });
+      pm.test('Retorna mensaje de error JSON', function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('error');
+      });
+    language: text/javascript
+order: 9000

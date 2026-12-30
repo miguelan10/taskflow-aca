@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 400c007c-4673-436f-8f61-6f9d16dd5c40
+
+cloudResources:
+  collections:
+    ../postman/collections/TaskFlow API — ACA Desarrollo Web (CUN): 154597b1-3204-469e-b04a-a8b673a0c478
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

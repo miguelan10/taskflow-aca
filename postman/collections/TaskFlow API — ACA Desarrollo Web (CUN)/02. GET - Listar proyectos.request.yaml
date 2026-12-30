@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/proyectos"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Código HTTP es 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Retorna un arreglo de proyectos con conteos', function () {
+          const list = pm.response.json();
+          pm.expect(list).to.be.an('array');
+          if (list.length > 0) {
+              pm.expect(list[0]).to.have.all.keys('id', 'nombre', 'descripcion', 'estado', 'fecha_inicio', 'fecha_fin', 'created_at', 'tareas_total', 'tareas_completadas');
+          }
+      });
+    language: text/javascript
+order: 2000

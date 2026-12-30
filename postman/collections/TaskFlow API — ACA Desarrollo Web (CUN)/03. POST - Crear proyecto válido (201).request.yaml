@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/api/proyectos"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nombre": "Proyecto QA Postman",
+      "descripcion": "Creado desde la suite de pruebas de la Actividad 4.",
+      "estado": "activo",
+      "fecha_inicio": "2026-12-20",
+      "fecha_fin": "2027-01-30"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Código HTTP es 201 Created', function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test('Estructura JSON válida y guarda projectId', function () {
+          const data = pm.response.json();
+          pm.expect(data).to.have.property('id');
+          pm.expect(data.nombre).to.eql('Proyecto QA Postman');
+          pm.expect(data.estado).to.eql('activo');
+          pm.collectionVariables.set('projectId', String(data.id));
+      });
+    language: text/javascript
+order: 3000

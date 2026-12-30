@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tareas/{{taskId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "estado": "completada"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Código HTTP es 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Estado actualizado a completada', function () {
+          const data = pm.response.json();
+          pm.expect(data.estado).to.eql('completada');
+      });
+    language: text/javascript
+order: 8000
